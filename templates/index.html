@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FORGE — Multi-Agent Hackathon Idea Engineering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> Multi-agent workflow</div>
+          <h1>FORGE</h1>
+          <p>Turn a raw idea into a battle-tested hackathon build.</p>
+        </div>
+        <div class="workflow-badge" aria-label="FORGE workflow">
+          <span>ARCHITECT</span><b>↓</b><span>ENGINEER</span><b>↓</b><span>ADVERSARY</span><b>↓</b><span>REVISION</span><b>↓</b><span>PITCHER</span>
+        </div>
+      </header>
+
+      <section class="panel input-panel">
+        <div class="section-head">
+          <div>
+            <h2>Raw Idea</h2>
+            <p>Each agent receives the previous specialist's work and performs a different job.</p>
+          </div>
+        </div>
+        <form id="forge-form">
+          <textarea id="idea" name="idea" rows="7" placeholder="Describe your hackathon idea..."></textarea>
+          <div class="form-row">
+            <p class="example">Example: Build an AI system that helps small satellite operators avoid orbital collisions.</p>
+            <button id="forge-button" type="submit">FORGE IDEA</button>
+          </div>
+        </form>
+        <div id="error" class="error" role="alert" hidden></div>
+      </section>
+
+      <section id="timeline-panel" class="panel timeline-panel" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Live Workflow</h2>
+            <p>Specialist agents collaborate in sequence. Intermediate work is preserved and shown.</p>
+          </div>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="complete-banner">
+          <span class="complete-kicker">FORGE COMPLETE</span>
+          <h2>Your hackathon proposal has been engineered, attacked, revised, and pitched.</h2>
+        </div>
+
+        <section class="final-forge panel">
+          <div class="section-head">
+            <div>
+              <h2>Final Forge</h2>
+              <p>Produced by Forge Pitcher</p>
+            </div>
+          </div>
+          <div id="final-cards" class="final-grid"></div>
+          <details class="raw-output">
+            <summary>Show complete Pitcher output</summary>
+            <pre id="pitcher-output"></pre>
+          </details>
+        </section>
+
+        <section class="agent-outputs">
+          <article class="output-card panel">
+            <button class="accordion" type="button">Architecture <span>Produced by Forge Architect</span></button>
+            <pre id="architect-output"></pre>
+          </article>
+          <article class="output-card panel">
+            <button class="accordion" type="button">Engineering Plan <span>Produced by Forge Engineer</span></button>
+            <pre id="engineer-output"></pre>
+          </article>
+          <article class="output-card panel">
+            <button class="accordion" type="button">Adversarial Review <span>Produced by Forge Adversary</span></button>
+            <pre id="adversary-output"></pre>
+          </article>
+          <article class="output-card panel">
+            <button class="accordion" type="button">Revised Plan <span>Produced by Forge Engineer</span></button>
+            <pre id="revised-output"></pre>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
