@@ -1,54 +1,211 @@
 # FORGE
 
-FORGE is an AI-powered hackathon idea engineering platform. It turns a raw project idea into a technically credible,
-battle-tested hackathon proposal through a real Backboard-powered multi-agent workflow.
+### Multi-Agent Hackathon Idea Engineering
+
+FORGE turns a raw hackathon idea into a technically credible, battle-tested,
+and pitch-ready project proposal through a real Backboard-powered multi-agent
+workflow.
+
+## Demo
+
+<video src="https://github.com/user-attachments/assets/2989b8a7-e02e-4cfb-8ffa-7a602897131f" controls width="100%"></video>
+
+> A complete FORGE run: Architect → Engineer → Adversary → Engineer Revision → Pitcher.
+
+## Why FORGE?
+
+Most AI hackathon tools give you one giant response.
+
+FORGE doesn't.
+
+It assembles a team of specialized AI agents, each with a distinct job.
+Their outputs are explicitly passed between agents, allowing later agents to
+build on, critique, and improve the work of earlier agents.
+
+The result is a proposal that has been **architected, engineered,
+adversarially reviewed, revised, and packaged for presentation**.
+
+## How It Works
+
+```text
+                         ┌─────────────────┐
+                         │    RAW IDEA     │
+                         └────────┬────────┘
+                                  │
+                                  ▼
+                    ┌─────────────────────────┐
+                    │       ARCHITECT         │
+                    │ Technical architecture  │
+                    │ Scope • Stack • Design  │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │        ENGINEER         │
+                    │ APIs • Data • Repo      │
+                    │ Implementation • MVP    │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │       ADVERSARY         │
+                    │ Risks • Security • UX   │
+                    │ Scope • Demo weaknesses │
+                    └────────────┬────────────┘
+                                 │
+                              critique
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │   ENGINEER REVISION     │
+                    │ Same Engineer thread    │
+                    │ Improved implementation │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │        PITCHER          │
+                    │ Demo • Pitch • Proposal  │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                         ┌───────────────┐
+                         │ FINAL PROJECT │
+                         └───────────────┘
+```
 
 ## What It Does
 
-A user enters a hackathon idea. FORGE coordinates four specialist Backboard assistants that collaborate in sequence:
+A user enters a hackathon idea. FORGE coordinates four specialist Backboard
+assistants that collaborate in sequence:
 
 **RAW IDEA → ARCHITECTURE → ENGINEERING PLAN → ADVERSARIAL REVIEW → REVISION → FINAL PITCH**
 
-The intermediate outputs are visible in the web interface so the teamwork is explicit rather than hidden behind one
-generic AI response.
-
-## Architecture
-
-FORGE uses a Flask backend and a single-page HTML/CSS/JavaScript frontend. The backend creates or reuses four persisted
-Backboard assistants, stores their IDs in `agents.json`, and coordinates separate assistant threads where appropriate.
-
-Workflow:
-
-1. **Architect** receives the raw idea and creates a technical architecture.
-2. **Engineer** receives the Architect output and creates a practical implementation plan.
-3. **Adversary** receives the Engineer output and critiques technical risks, scope, security, UX, and demo failure modes.
-4. **Engineer Revision** sends the Adversary review back to the same Engineer thread so the Engineer revises its plan under
-   critique.
-5. **Pitcher** receives the Architect output, original Engineer plan, Adversary review, and revised Engineer plan to produce
-   the final polished proposal.
+Every intermediate output is visible in the web interface, making the agent
+collaboration explicit rather than hiding everything behind a single AI
+response.
 
 ## Agents
 
-- **Forge Architect**: Converts raw ideas into coherent technical architecture, components, data flow, AI architecture,
-  technology stack, MVP scope, stretch goals, and assumptions.
-- **Forge Engineer**: Turns the Architect's proposal into a repository structure, APIs, data models, backend/frontend plan,
-  AI integration details, implementation sequence, risks, and realistic MVP plan.
-- **Forge Adversary**: Ruthlessly reviews the Engineer's plan for impossibilities, hidden assumptions, security/privacy
-  issues, scalability risks, dependency risks, excessive scope, weak differentiation, UX problems, fake AI usage, demo risks,
-  and judging weaknesses.
-- **Forge Pitcher**: Uses the validated plan to produce a polished hackathon proposal, demo flow, 60-second pitch, and
-  submission description without inventing unsupported capabilities.
+### Forge Architect
+
+Transforms the raw idea into a coherent technical architecture.
+
+Produces:
+
+* System architecture
+* Components
+* Data flow
+* AI architecture
+* Technology stack
+* MVP scope
+* Stretch goals
+* Key assumptions
+
+### Forge Engineer
+
+Turns the architecture into a practical implementation plan.
+
+Produces:
+
+* Repository structure
+* APIs
+* Data models
+* Backend/frontend architecture
+* AI integration details
+* Implementation sequence
+* Technical risks
+* Realistic MVP plan
+
+### Forge Adversary
+
+Ruthlessly attacks the engineering plan before the project is built.
+
+Reviews:
+
+* Technical feasibility
+* Hidden assumptions
+* Security and privacy
+* Scalability
+* Dependency risks
+* Excessive scope
+* Weak differentiation
+* UX problems
+* Fake or unnecessary AI usage
+* Hackathon demo failure modes
+* Judging weaknesses
+
+### Forge Pitcher
+
+Takes the validated project plan and turns it into a polished hackathon
+proposal.
+
+Produces:
+
+* Final project specification
+* Demo flow
+* 60-second pitch
+* Hackathon submission description
+* Key differentiators
+* Risks and mitigations
+
+The Pitcher is explicitly instructed not to invent capabilities that were not
+supported by the preceding agents.
+
+## Architecture
+
+FORGE uses a Flask backend with a single-page HTML/CSS/JavaScript frontend.
+
+The backend creates or reuses four persisted Backboard assistants and
+coordinates the workflow between them.
+
+### Agent Workflow
+
+1. **Architect** receives the raw idea and creates the technical architecture.
+2. **Engineer** receives the Architect's output and creates the implementation
+   plan.
+3. **Adversary** receives the Engineer's output and performs an adversarial
+   review.
+4. **Engineer Revision** sends the Adversary's review back to the **same
+   Engineer thread**, allowing the Engineer to revise its original plan.
+5. **Pitcher** receives the complete validated context and produces the final
+   proposal.
+
+This creates a genuine multi-agent workflow rather than four independent
+chatbots.
 
 ## Tech Stack
 
-- Python 3
-- Flask
-- HTML, CSS, and JavaScript
-- Official `backboard-sdk` Python package
-- Backboard API
-- Local JSON persistence for assistant IDs (`agents.json`)
+* Python 3
+* Flask
+* HTML
+* CSS
+* JavaScript
+* `backboard-sdk`
+* Backboard API
+* JSON persistence for assistant IDs
+
+## Project Structure
+
+```text
+forge/
+├── app.py                 # Flask application and API routes
+├── agents.py              # Backboard assistant management
+├── workflow.py            # Multi-agent orchestration
+├── templates/
+│   └── index.html         # Web interface
+├── static/
+│   ├── app.js             # Frontend logic
+│   └── style.css          # UI styling
+├── requirements.txt
+├── README.md
+├── .env.example
+└── .gitignore
+```
 
 ## Setup
+
+Clone the repository and install the dependencies:
 
 ```bash
 python3 -m venv .venv
@@ -56,11 +213,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Then set your Backboard API key as an environment variable:
+Set your Backboard API key:
 
 ```bash
 export BACKBOARD_API_KEY="your-key"
 ```
+
+The key is never stored in the repository.
 
 ## Run
 
@@ -68,7 +227,7 @@ export BACKBOARD_API_KEY="your-key"
 python3 app.py
 ```
 
-Expected local URL:
+Open:
 
 ```text
 http://127.0.0.1:5000
@@ -76,31 +235,91 @@ http://127.0.0.1:5000
 
 ## Example
 
-Try this idea:
+Try:
 
 ```text
 Build an AI system that helps small satellite operators avoid orbital collisions.
 ```
 
-## Multi-Agent Workflow
+FORGE will take the idea through the complete pipeline and expose each
+agent's contribution in the interface.
 
-The coordinator explicitly passes outputs between agents:
+## Multi-Agent Collaboration
 
-- Raw idea is sent to the Architect.
-- Architect output is sent to the Engineer.
-- Engineer output is sent to the Adversary.
-- Adversary output is sent back to the same Engineer thread for revision.
-- Architect output, original Engineer output, Adversary review, and revised Engineer output are sent to the Pitcher.
+The coordinator explicitly passes outputs between specialists:
 
-This demonstrates actual agent collaboration and keeps every specialist contribution visible in the UI.
+```text
+Raw Idea
+   │
+   ▼
+Architect
+   │
+   │ architecture
+   ▼
+Engineer
+   │
+   │ implementation plan
+   ▼
+Adversary
+   │
+   │ critique
+   ▼
+Engineer
+   │
+   │ revised plan
+   ▼
+Pitcher
+   │
+   ▼
+Final Proposal
+```
+
+The critical part of the workflow is the **Adversary → Engineer revision
+loop**. The adversary is not simply producing another opinion; its output is
+fed back into the Engineer's existing thread to force an improved plan.
 
 ## Security
 
-FORGE reads the Backboard API key exclusively from the `BACKBOARD_API_KEY` environment variable. Do not hardcode API keys,
-print them, commit them, or put them in source control. `.env`, virtual environments, Python bytecode, and `agents.json` are
-ignored by `.gitignore`.
+FORGE reads the Backboard API key exclusively from the
+`BACKBOARD_API_KEY` environment variable.
 
-## Challenge 6
+Never:
 
-This project was built as a one-shot multi-agent workflow using Backboard. It is intended as a local hackathon demonstration
-application and does not claim hosted production deployment.
+* Hardcode API keys
+* Print API keys
+* Commit API keys
+* Add `.env` files to source control
+
+The repository ignores:
+
+* `.env`
+* `.venv`
+* `__pycache__`
+* `agents.json`
+* Python bytecode
+
+`agents.json` is generated locally and stores the persisted Backboard
+assistant IDs.
+
+## Global Hack Week — Challenge 6
+
+FORGE was built as a **one-shot multi-agent web application** for Major League
+Hacking's Global Hack Week: Agents Challenge 6.
+
+The project satisfies the challenge's core requirements:
+
+* **4 specialized Backboard assistants**
+* **Distinct system prompts and responsibilities**
+* **Real agent-to-agent data flow**
+* **Adversarial review and revision loop**
+* **Flask web interface**
+* **Visible intermediate agent contributions**
+* **Final synthesized output**
+* **API key stored outside source control**
+
+The application is designed as a local hackathon demonstration and does not
+claim hosted production deployment.
+
+## License
+
+This project is built for educational and hackathon purposes.
